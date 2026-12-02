@@ -110,6 +110,34 @@ h2{font-size:1.7rem;font-weight:800;line-height:1.15;margin-bottom:4px}
 .empty{color:var(--muted);font-style:italic;font-size:.9rem}
 input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;color:#fff;font-family:inherit;font-size:16px;margin-bottom:10px}
 input:focus{outline:none;border-color:var(--gold)}
+.ferr{color:#ff6b6b;font-size:.8rem;margin:-4px 0 10px 4px}
+input.bad{border-color:#ff6b6b}
+/* Política de cancelación */
+.policy{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px;margin-bottom:10px}
+.policy h3{display:flex;align-items:center;gap:10px;font-size:1.05rem;margin-bottom:12px}
+.policy h3 svg{width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.policy ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.policy li{position:relative;padding-left:18px;font-size:.86rem;color:#c9c9cf;line-height:1.5}
+.policy li::before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.policy li b{color:#fff;font-weight:600}
+.policy a{color:var(--gold);font-weight:600;text-decoration:none}
+.accept{display:flex;align-items:flex-start;gap:12px;margin-top:16px;padding:14px;border-radius:12px;background:#0b0b0d;border:1px solid var(--line);cursor:pointer;font-size:.9rem;font-weight:600}
+.accept input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--gold)}
+.accept.need{border-color:var(--gold)}
+/* Acceso empresa */
+.bizbtn{position:absolute;z-index:2;top:calc(14px + var(--st));right:14px;display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.4);backdrop-filter:blur(8px);color:#fff;border-radius:999px;padding:8px 14px;font-size:.8rem;font-weight:600;cursor:pointer}
+.bizbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+#bizDlg{border:none;border-radius:24px;padding:0;background:#111113;color:#fff;width:min(400px,calc(100% - 32px));margin:auto;border:1px solid var(--line)}
+#bizDlg::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+.bizform{display:flex;flex-direction:column;gap:12px;padding:26px 22px 18px;text-align:center}
+.bizform .logo{font-size:1.8rem;margin:0 auto 4px}
+.bizform h2{font-size:1.3rem;margin:0}
+.bizform p{color:var(--muted);font-size:.86rem;margin-bottom:4px}
+.bizform label{text-align:left;font-size:.76rem;color:var(--muted);font-weight:600;display:flex;flex-direction:column;gap:6px}
+.bizform label input{margin:0}
+.bizform input:disabled{opacity:.55}
+.bizform .btn{margin-top:6px}
+.bizform .link{background:none;border:none;color:var(--muted);font-weight:600;padding:8px;cursor:pointer}
 .bar{border-top:1px solid var(--line);background:rgba(10,10,12,.96);backdrop-filter:blur(10px);padding:12px 16px calc(12px + var(--sb))}
 .bar .in{max-width:640px;margin:0 auto}
 .sum{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-size:.86rem;color:var(--muted)}
@@ -149,7 +177,21 @@ input:focus{outline:none;border-color:var(--gold)}
     </div>
     <p class="hours-mini" id="openNow"></p>
   </div>
+  <button class="bizbtn" id="bizBtn"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Acceso empresa</button>
 </main>
+
+<!-- LOGIN EMPRESA (de momento sin contraseña) -->
+<dialog id="bizDlg" aria-labelledby="bizTitle">
+  <form method="dialog" class="bizform" id="bizForm">
+    <span class="logo">GR<svg><use href="#star"/></svg><svg><use href="#star"/></svg>MED</span>
+    <h2 id="bizTitle">Acceso empresa</h2>
+    <p>Entra al panel de control para ver las citas y lo ganado por cada peluquero.</p>
+    <label>Usuario<input id="bizUser" value="Groomed" autocomplete="username"></label>
+    <label>Contraseña<input type="password" placeholder="De momento no hace falta" disabled autocomplete="current-password"></label>
+    <button class="btn" value="ok" id="bizEnter">Entrar al panel</button>
+    <button type="button" class="link" id="bizCancel">Cancelar</button>
+  </form>
+</dialog>
 
 <!-- PANTALLA 2 · RESERVA -->
 <section id="book" class="screen hidden-right" aria-hidden="true">
@@ -165,10 +207,26 @@ input:focus{outline:none;border-color:var(--gold)}
     <div class="step" id="stepBarber"><h4><i>2</i>Barbero</h4><div style="display:flex;flex-wrap:wrap;gap:8px" id="bBarber"></div></div>
     <div class="step"><h4><i class="n"></i>Día</h4><div class="days" id="bDays"></div></div>
     <div class="step"><h4><i class="n"></i>Hora</h4><div class="times" id="bTimes"></div></div>
-    <div class="step"><h4><i class="n"></i>Tu nombre</h4>
-      <input id="bName" placeholder="Nombre y apellido" autocomplete="name" enterkeyhint="done">
+    <div class="step"><h4><i class="n"></i>Tus datos</h4>
+      <input id="bName" placeholder="Nombre y apellido" autocomplete="name" enterkeyhint="next">
+      <input id="bPhone" type="tel" inputmode="tel" placeholder="Móvil (ej. 612 345 678)" autocomplete="tel" enterkeyhint="next" aria-describedby="phoneErr">
+      <p class="ferr" id="phoneErr" hidden>Escribe un móvil válido de 9 cifras (puede llevar +34).</p>
       <input id="bNote" placeholder="Comentario (opcional)">
     </div>
+
+    <section class="policy" id="policy" aria-labelledby="polTitle">
+      <h3 id="polTitle"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18M9 15l2 2 4-4"/></svg>Política de cancelación</h3>
+      <ul>
+        <li><b>Cancela o cambia tu cita con al menos 48 horas (2 días) de antelación</b>, por WhatsApp o llamando al <a id="polTel"></a>. Es gratis y sin compromiso.</li>
+        <li><b>Cancelaciones con menos de 48 h o no presentarse:</b> ese hueco ya no se puede ofrecer a otro cliente. Para tu próxima reserva podremos pedirte confirmación previa o una señal.</li>
+        <li><b>Dos ausencias sin avisar</b> pueden suponer que no aceptemos más reservas por la app.</li>
+        <li><b>Puntualidad:</b> si llegas más de 10 minutos tarde, puede que tengamos que acortar el servicio o cambiarte la hora para no retrasar al siguiente cliente.</li>
+        <li><b>Tinte / Mechas:</b> podemos pedir una señal al reservar. Se devuelve si cancelas con 48 h de antelación.</li>
+        <li><b>Imprevistos justificados</b> (enfermedad, urgencias…): avísanos cuanto antes y lo valoramos sin problema.</li>
+        <li>Si somos nosotros quienes tenemos que mover tu cita, te avisaremos lo antes posible y te ofreceremos otra hora.</li>
+      </ul>
+      <label class="accept"><input type="checkbox" id="bAccept"><span>He leído y acepto la política de cancelación</span></label>
+    </section>
   </div>
   <footer class="bar"><div class="in">
     <div class="sum"><span id="sLine">Elige un servicio</span><b id="sTotal">0€</b></div>
@@ -187,7 +245,8 @@ input:focus{outline:none;border-color:var(--gold)}
 const CONFIG = {
   nombre: "Groomed",
   ciudad: "Alaquàs, Valencia",
-  whatsapp: "34655421146",          // con prefijo de país, sin + ni espacios
+  whatsapp: "34655421146",
+  telefono: "655 42 11 46",          // con prefijo de país, sin + ni espacios
   pasoMinutos: 30,
   minutosConsulta: 60,              // tiempo reservado para servicios de duración variable
   diasAReservar: 14,
@@ -359,8 +418,8 @@ function update(){
   if(state.time) parts.push(state.time);
   $("#sLine").textContent=parts.join(" · ");
   $("#sTotal").textContent=totalTxt();
-  const ok=state.svc.size&&state.date&&state.time&&$("#bName").value.trim();
-  $("#sendBtn").disabled=!ok;
+  // El botón se activa al elegir servicio, día y hora; nombre, móvil y política se comprueban al pulsar
+  $("#sendBtn").disabled=!(state.svc.size&&state.date&&state.time);
 }
 
 document.addEventListener("click",e=>{
@@ -372,7 +431,25 @@ document.addEventListener("click",e=>{
 });
 ["#bName","#bNote"].forEach(s=>$(s).addEventListener("input",update));
 
+/* Móvil: 9 cifras españolas (6, 7, 8 o 9), con o sin +34 */
+function cleanPhone(v){
+  let d=v.replace(/[\s\-().]/g,"");
+  if(d.startsWith("+34")) d=d.slice(3); else if(d.startsWith("0034")) d=d.slice(4);
+  return /^[6-9]\d{8}$/.test(d)?d:null;
+}
+const fmtPhone=d=>`${d.slice(0,3)} ${d.slice(3,5)} ${d.slice(5,7)} ${d.slice(7)}`;
+$("#bPhone").addEventListener("input",()=>{ if(!$("#phoneErr").hidden&&cleanPhone($("#bPhone").value)){$("#phoneErr").hidden=true;$("#bPhone").classList.remove("bad");} });
+$("#bPhone").addEventListener("blur",()=>{ const d=cleanPhone($("#bPhone").value); if(d) $("#bPhone").value=fmtPhone(d); });
+$("#bAccept").addEventListener("change",()=>$(".accept").classList.remove("need"));
+$("#polTel").textContent=CONFIG.telefono||"";
+$("#polTel").href="tel:"+(CONFIG.telefono||"").replace(/\s/g,"");
+const goTo=el=>{el.scrollIntoView({behavior:"smooth",block:"center"});};
+
 $("#sendBtn").addEventListener("click",()=>{
+  const name=$("#bName").value.trim(), phone=cleanPhone($("#bPhone").value);
+  if(!name){ toast("Escribe tu nombre"); goTo($("#bName")); $("#bName").focus(); return; }
+  if(!phone){ $("#phoneErr").hidden=false; $("#bPhone").classList.add("bad"); toast("Revisa tu móvil"); goTo($("#bPhone")); $("#bPhone").focus(); return; }
+  if(!$("#bAccept").checked){ $(".accept").classList.add("need"); toast("Acepta la política de cancelación"); goTo($(".accept")); return; }
   const note=$("#bNote").value.trim();
   const msg=`Hola ${CONFIG.nombre} ⭐⭐, quiero reservar una cita:
 
@@ -380,14 +457,26 @@ $("#sendBtn").addEventListener("click",()=>{
 📅 Día: ${fmtDate(state.date)}
 🕒 Hora: ${state.time} (${durTxt()})
 💶 Total: ${totalTxt()}
-👤 Nombre: ${$("#bName").value.trim()}${note?`\n📝 Nota: ${note}`:""}
+👤 Nombre: ${name}
+📱 Móvil: ${fmtPhone(phone)}${note?`\n📝 Nota: ${note}`:""}
+
+✅ He leído y acepto la política de cancelación (avisar con 48 h).
 
 ¿Me confirmáis? ¡Gracias!`;
-  try{localStorage.setItem("groomed-name",$("#bName").value.trim())}catch(e){}
+  try{localStorage.setItem("groomed-name",name);localStorage.setItem("groomed-phone",phone)}catch(e){}
   window.open(waUrl(msg),"_blank");
   toast("Abriendo WhatsApp…");
 });
-try{const n=localStorage.getItem("groomed-name"); if(n) $("#bName").value=n;}catch(e){}
+try{const n=localStorage.getItem("groomed-name"), ph=localStorage.getItem("groomed-phone"); if(n) $("#bName").value=n; if(ph) $("#bPhone").value=fmtPhone(ph);}catch(e){}
+
+/* ---- Acceso empresa (sin contraseña de momento) ---- */
+$("#bizBtn").onclick=()=>$("#bizDlg").showModal();
+$("#bizCancel").onclick=()=>$("#bizDlg").close();
+$("#bizForm").addEventListener("submit",e=>{
+  if(e.submitter&&e.submitter.id!=="bizEnter") return;
+  try{sessionStorage.setItem("groomed-biz",$("#bizUser").value.trim()||"Groomed")}catch(err){}
+  location.href="panel/";
+});
 
 let tt;function toast(m){const el=$("#toast");el.textContent=m;el.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("show"),1800)}
 update();

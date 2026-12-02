@@ -55,7 +55,7 @@ button,input,select{font-family:inherit;font-size:inherit;color:inherit}
 .tabs a.on{background:var(--kevin-t);color:var(--text)}
 .tabs svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
 .right{display:flex;align-items:center;gap:10px}
-.iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer}
+.iconbtn{color:var(--text);text-decoration:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer}
 .iconbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2}
 .user{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px 4px 4px}
 .user .av{width:30px;height:30px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;font-family:Anton;font-size:.9rem}
@@ -222,6 +222,7 @@ dialog input,dialog select{background:var(--bg2);border:1px solid var(--line);bo
     <div class="right">
       <button class="iconbtn" id="themeBtn" title="Cambiar tema" aria-label="Cambiar tema"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
       <div class="user"><span class="av">G</span><div><b>Groomed</b><small>Alaquàs, Valencia</small></div></div>
+      <a class="iconbtn" href="../" title="Salir y volver a la app" aria-label="Salir y volver a la app"><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l-5-5 5-5M5 12h12"/></svg></a>
     </div>
   </header>
 
