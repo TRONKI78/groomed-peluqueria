@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Groomed</title>
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Reserva tu cita en Groomed, Alaquàs.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Groomed">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--card:#121214;--line:#26262a;--text:#fff;--muted:#9a9aa0;--gold:#fbb60f;--gold2:#ffc93c;--wa:#25d366;
+  --st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg)}
+body{color:var(--text);font-family:"Open Sans",system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+button{font-family:inherit}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+.hidden-right{transform:translateX(100%)}
+.hidden-left{transform:translateX(-25%);opacity:0;pointer-events:none}
+
+/* LOGO */
+.logo{display:inline-flex;align-items:center;font-family:Anton,Impact,sans-serif;line-height:1;color:#fff;white-space:nowrap}
+.logo svg{height:1.15em;width:1.15em;margin:0 -.12em;overflow:visible;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;transform:translateY(-.08em) rotate(-8deg)}
+.logo svg:nth-of-type(2){transform:translateY(-.14em) rotate(10deg)}
+
+/* HOME */
+#home{justify-content:center;align-items:center;text-align:center;padding:calc(24px + var(--st)) 20px calc(24px + var(--sb))}
+#home .bg{position:absolute;inset:0;background:url(img/hero.jpg) center/cover;transform:scale(1.08);animation:zoom 18s ease-in-out infinite alternate}
+@keyframes zoom{to{transform:scale(1.18)}}
+#home::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.6) 55%,rgba(0,0,0,.92))}
+#home .in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:100%;max-width:520px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);backdrop-filter:blur(6px);border-radius:999px;padding:7px 16px;font-size:.86rem}
+.pill svg{width:16px;height:16px}
+#home .logo{font-size:clamp(3.6rem,19vw,7.5rem);margin:30px 0 16px}
+.divider{display:flex;align-items:center;gap:16px;font-size:1.05rem;letter-spacing:.1em}
+.divider::before,.divider::after{content:"";width:64px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.divider::after{transform:scaleX(-1)}
+.tagline{font-size:1.12rem;color:#e6e6ea;margin:14px 0 40px}
+.tagline b{color:var(--gold);font-weight:600}
+.ctas{display:flex;flex-direction:column;gap:12px;width:100%;max-width:340px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:16px 28px;font-weight:700;font-size:1.02rem;border:1px solid #fff;color:#000;background:#fff;cursor:pointer;text-decoration:none;transition:.15s}
+.btn:active{transform:scale(.97)}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#04210d}
+.btn.wa:disabled{opacity:.35}
+.btn svg{width:20px;height:20px;fill:currentColor}
+.hours-mini{margin-top:34px;font-size:.8rem;color:var(--muted)}
+.hours-mini b{color:#fff;font-weight:600}
+.open-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#ef5350;vertical-align:middle}
+.open-dot.on{background:var(--wa);box-shadow:0 0 0 4px rgba(37,211,102,.2)}
+
+/* BOOK */
+#book{background:var(--bg)}
+.top{display:flex;align-items:center;gap:12px;padding:calc(12px + var(--st)) 16px 12px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.9);backdrop-filter:blur(10px)}
+.back{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:#fff;font-size:1.3rem;cursor:pointer;display:grid;place-items:center}
+.top .logo{font-size:1.45rem;margin:0 auto}
+.top .sp{width:40px}
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:22px 16px 30px}
+.scroll>*{max-width:640px;margin-left:auto;margin-right:auto}
+h2{font-size:1.7rem;font-weight:800;line-height:1.15;margin-bottom:4px}
+.y{color:var(--gold)}
+.sub{color:var(--muted);font-size:.92rem;margin-bottom:24px}
+.step{margin-bottom:28px}
+.step h4{font-weight:700;font-size:.98rem;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.step h4 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#000;display:grid;place-items:center;font-size:.78rem;font-weight:800}
+.svcs{display:flex;flex-direction:column;gap:8px}
+.svc{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:#fff;border-radius:14px;padding:14px;cursor:pointer;transition:.15s}
+.svc .ic{flex:none;width:42px;height:42px;border-radius:11px;background:#1f1f23;display:grid;place-items:center}
+.svc .ic svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.svc .tx{flex:1;min-width:0}
+.svc .tx b{display:block;font-weight:700;font-size:.98rem}
+.svc .tx small{color:var(--muted);font-size:.8rem}
+.svc .pr{color:var(--gold);font-weight:800;font-size:1.1rem;white-space:nowrap}
+.svc .ck{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.75rem;color:#000}
+.svc.on{border-color:var(--gold);background:linear-gradient(135deg,rgba(251,182,15,.16),var(--card) 70%)}
+.svc.on .ic{background:rgba(251,182,15,.25)}
+.svc.on .ic svg{stroke:var(--gold)}
+.svc.on .ck{background:var(--gold);border-color:var(--gold)}
+.svc.on .ck::after{content:"✓";font-weight:800}
+.pop{position:absolute;top:-8px;left:14px;background:var(--gold);color:#000;font-size:.6rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px}
+.chip{border:1px solid var(--line);background:var(--card);color:#fff;border-radius:12px;padding:10px 14px;font-size:.9rem;cursor:pointer;transition:.15s}
+.chip.on{border-color:var(--gold);background:rgba(251,182,15,.14);color:var(--gold2)}
+.chip:disabled{opacity:.25;text-decoration:line-through}
+.chip small{display:block;color:var(--muted);font-size:.72rem}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 auto;width:62px;text-align:center;padding:10px 0}
+.day b{display:block;font-size:1.25rem;font-weight:800}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.times .chip{text-align:center;padding:10px 0}
+.lbl{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin:4px 0 8px;grid-column:1/-1}
+.empty{color:var(--muted);font-style:italic;font-size:.9rem}
+input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;color:#fff;font-family:inherit;font-size:16px;margin-bottom:10px}
+input:focus{outline:none;border-color:var(--gold)}
+.bar{border-top:1px solid var(--line);background:rgba(10,10,12,.96);backdrop-filter:blur(10px);padding:12px 16px calc(12px + var(--sb))}
+.bar .in{max-width:640px;margin:0 auto}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-size:.86rem;color:var(--muted)}
+.sum b{color:var(--gold);font-size:1.3rem;font-weight:800;white-space:nowrap}
+.sum span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .btn{width:100%}
+
+.fab{position:fixed;right:16px;bottom:calc(18px + var(--sb));z-index:5;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.fab svg{width:30px;height:30px;fill:#fff}
+.toast{position:fixed;left:50%;top:calc(16px + var(--st));transform:translate(-50%,calc(-100% - 60px));background:var(--gold);color:#000;padding:10px 18px;border-radius:999px;font-weight:700;font-size:.88rem;transition:.3s;z-index:40;white-space:nowrap}
+.toast.show{transform:translate(-50%,0)}
+.install{position:fixed;left:16px;right:16px;bottom:calc(16px + var(--sb));z-index:6;display:none;align-items:center;gap:12px;background:#1a1a1d;border:1px solid var(--line);border-radius:16px;padding:12px;max-width:440px;margin:0 auto}
+.install img{width:44px;height:44px;border-radius:10px}
+.install p{flex:1;font-size:.84rem;color:#ddd}
+.install button{border:none;background:var(--gold);color:#000;font-weight:700;border-radius:999px;padding:9px 14px;cursor:pointer}
+.install .x{background:none;color:var(--muted);padding:6px;font-size:1.1rem}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 1.8l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 9l7.1-.6z"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></symbol>
+</defs></svg>
+
+<!-- PANTALLA 1 · PORTADA -->
+<main id="home" class="screen">
+  <div class="bg"></div>
+  <div class="in">
+    <div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="city"></span></div>
+    <h1 class="logo">GR<svg><use href="#star"/></svg><svg><use href="#star"/></svg>MED</h1>
+    <div class="divider">★★</div>
+    <p class="tagline">Como <b>2 estrellas Michelin</b> pero de peluquería</p>
+    <div class="ctas">
+      <button class="btn" id="goBook">Reservar Cita</button>
+      <a class="btn wa" id="waHome" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Escríbenos por WhatsApp</a>
+    </div>
+    <p class="hours-mini" id="openNow"></p>
+  </div>
+</main>
+
+<!-- PANTALLA 2 · RESERVA -->
+<section id="book" class="screen hidden-right" aria-hidden="true">
+  <header class="top">
+    <button class="back" id="goHome" aria-label="Volver">‹</button>
+    <span class="logo">GR<svg><use href="#star"/></svg><svg><use href="#star"/></svg>MED</span>
+    <span class="sp"></span>
+  </header>
+  <div class="scroll" id="bookScroll">
+    <h2>Reserva tu <span class="y">cita</span></h2>
+    <p class="sub">Elige y te abrimos WhatsApp con el mensaje listo.</p>
+    <div class="step"><h4><i>1</i>Servicio</h4><div class="svcs" id="bSvc"></div></div>
+    <div class="step" id="stepBarber"><h4><i>2</i>Barbero</h4><div style="display:flex;flex-wrap:wrap;gap:8px" id="bBarber"></div></div>
+    <div class="step"><h4><i class="n"></i>Día</h4><div class="days" id="bDays"></div></div>
+    <div class="step"><h4><i class="n"></i>Hora</h4><div class="times" id="bTimes"></div></div>
+    <div class="step"><h4><i class="n"></i>Tu nombre</h4>
+      <input id="bName" placeholder="Nombre y apellido" autocomplete="name" enterkeyhint="done">
+      <input id="bNote" placeholder="Comentario (opcional)">
+    </div>
+  </div>
+  <footer class="bar"><div class="in">
+    <div class="sum"><span id="sLine">Elige un servicio</span><b id="sTotal">0€</b></div>
+    <button class="btn wa" id="sendBtn" disabled><svg><use href="#wa"/></svg>Confirmar por WhatsApp</button>
+  </div></footer>
+</section>
+
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#wa"/></svg></a>
+<div class="install" id="install"><img src="icons/icon-192.png" alt=""><p id="installTxt">Instala la app de Groomed y reserva en un toque.</p><button id="installBtn">Instalar</button><button class="x" id="installX" aria-label="Cerrar">✕</button></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   CONFIGURACIÓN · edita aquí los datos de la barbería
+   ============================================================ */
+const CONFIG = {
+  nombre: "Groomed",
+  ciudad: "Alaquàs, Valencia",
+  whatsapp: "34655421146",          // con prefijo de país, sin + ni espacios
+  pasoMinutos: 30,
+  minutosConsulta: 60,              // tiempo reservado para servicios de duración variable
+  diasAReservar: 14,
+  // 0=domingo … 6=sábado ; null = cerrado ; varios tramos por día
+  horario: {
+    1: [["09:30","14:10"],["15:10","20:30"]], 2: [["09:30","14:10"],["15:10","20:30"]],
+    3: [["09:30","14:10"],["15:10","20:30"]], 4: [["09:30","14:10"],["15:10","20:30"]],
+    5: [["09:30","14:10"],["15:10","20:30"]], 6: [["09:30","19:00"]], 0: null
+  },
+  servicios: [
+    { id:"corte",    nombre:"Corte de Pelo",       precio:14, min:30, icono:"tijeras" },
+    { id:"combo",    nombre:"Corte + Barba",       precio:18, min:45, icono:"corona", popular:true },
+    { id:"sinfade",  nombre:"Corte sin degradado", precio:12, min:30, icono:"tijeras" },
+    { id:"barba",    nombre:"Arreglo de Barba",    precio:7,  min:20, icono:"brillo" },
+    { id:"jubilado", nombre:"Corte de jubilado",   precio:7,  min:30, icono:"corona" },
+    { id:"tinte",    nombre:"Tinte / Mechas",      precio:null, min:null, icono:"brillo" }
+  ],
+  // Deja la lista vacía [] para ocultar el paso de elegir barbero
+  barberos: ["Sin preferencia","Kevin","Carlos"]
+};
+/* ============================================================ */
+
+const $ = s => document.querySelector(s);
+const ICONS = {
+  tijeras:`<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/>`,
+  corona:`<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>`,
+  brillo:`<path d="M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/>`
+};
+const DAYS=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"], MONTHS=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],
+      DAYS_LONG=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const toMin=t=>{const[h,m]=t.split(":").map(Number);return h*60+m}, toHHMM=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const waUrl=txt=>`https://wa.me/${CONFIG.whatsapp}${txt?`?text=${encodeURIComponent(txt)}`:""}`;
+const priceTxt=s=>s.precio==null?"Consultar":`${s.precio}€`, minTxt=s=>s.min==null?"Duración variable":`${s.min} min`;
+const state={svc:new Set(),barber:CONFIG.barberos[0]||null,date:null,time:null};
+
+/* ---- Portada ---- */
+$("#city").textContent=CONFIG.ciudad;
+$("#waHome").href=$("#fab").href=waUrl(`Hola ${CONFIG.nombre}, quería información sobre una cita.`);
+(function openNow(){
+  const n=new Date(), h=CONFIG.horario[n.getDay()], m=n.getHours()*60+n.getMinutes();
+  const r=h&&h.find(([a,b])=>m>=toMin(a)&&m<toMin(b));
+  $("#openNow").innerHTML = r ? `<span class="open-dot on"></span><b>Abierto ahora</b> · hasta las ${r[1]}`
+    : `<span class="open-dot"></span><b>Cerrado ahora</b> · reserva para cuando quieras`;
+})();
+
+/* ---- Navegación entre pantallas ---- */
+function show(book){
+  $("#home").classList.toggle("hidden-left",book); $("#book").classList.toggle("hidden-right",!book);
+  $("#book").setAttribute("aria-hidden",!book); $("#fab").style.display=book?"none":"";
+  if(book && location.hash!=="#reservar") history.pushState(null,"","#reservar");
+}
+$("#goBook").onclick=()=>show(true);
+$("#goHome").onclick=()=>history.back();
+addEventListener("popstate",()=>show(location.hash==="#reservar"));
+if(location.hash==="#reservar") show(true);
+
+/* ---- Reserva ---- */
+$("#bSvc").innerHTML=CONFIG.servicios.map(s=>`
+  <button class="svc" data-svc="${s.id}">${s.popular?`<span class="pop">Popular</span>`:""}
+    <span class="ic"><svg viewBox="0 0 24 24">${ICONS[s.icono]||ICONS.tijeras}</svg></span>
+    <span class="tx"><b>${s.nombre}</b><small>${minTxt(s)}</small></span>
+    <span class="pr">${priceTxt(s)}</span><span class="ck"></span></button>`).join("");
+if(CONFIG.barberos.length){ $("#bBarber").innerHTML=CONFIG.barberos.map(n=>`<button class="chip" data-barber="${n}">${n}</button>`).join(""); }
+else $("#stepBarber").remove();
+document.querySelectorAll(".step h4 i").forEach((el,i)=>el.textContent=i+1);
+
+const today=new Date(); today.setHours(0,0,0,0);
+const dayList=[...Array(CONFIG.diasAReservar)].map((_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i);return d});
+$("#bDays").innerHTML=dayList.map((d,i)=>`<button class="chip day" data-day="${i}" ${CONFIG.horario[d.getDay()]?"":"disabled"}>${i===0?"Hoy":i===1?"Mañana":DAYS[d.getDay()]}<b>${d.getDate()}</b><small>${MONTHS[d.getMonth()]}</small></button>`).join("");
+
+const selected=()=>CONFIG.servicios.filter(s=>state.svc.has(s.id));
+const duration=()=>selected().reduce((a,s)=>a+(s.min??CONFIG.minutosConsulta),0);
+const totalTxt=()=>{const v=selected().some(s=>s.precio==null),t=selected().reduce((a,s)=>a+(s.precio||0),0);return v?(t?`${t}€ + consultar`:"Consultar"):`${t}€`};
+const durTxt=()=>(selected().some(s=>s.min==null)?"aprox. ":"")+duration()+" min";
+const fmtDate=d=>`${DAYS_LONG[d.getDay()]} ${d.getDate()} de ${MONTHS[d.getMonth()]}`;
+
+function slots(){
+  if(!state.date) return [];
+  const dur=duration()||CONFIG.pasoMinutos, now=new Date(), isToday=state.date.getTime()===today.getTime(), nowMin=now.getHours()*60+now.getMinutes();
+  return CONFIG.horario[state.date.getDay()].map(([a,b])=>{
+    const out=[]; for(let m=toMin(a);m+dur<=toMin(b);m+=CONFIG.pasoMinutos) out.push({t:toHHMM(m),off:isToday&&m<=nowMin}); return out;
+  });
+}
+
+function update(){
+  const groups=slots(), all=groups.flat();
+  if(state.time && !all.some(s=>s.t===state.time&&!s.off)) state.time=null;
+  const names=["Mañana","Tarde"];
+  $("#bTimes").innerHTML=!state.date?`<p class="empty" style="grid-column:1/-1">Elige primero un día.</p>`
+    : !all.some(s=>!s.off)?`<p class="empty" style="grid-column:1/-1">No quedan huecos este día.</p>`
+    : groups.map((g,i)=>g.length?(groups.length>1?`<div class="lbl">${names[i]||""}</div>`:"")+g.map(s=>`<button class="chip${state.time===s.t?" on":""}" data-time="${s.t}" ${s.off?"disabled":""}>${s.t}</button>`).join(""):"").join("");
+  document.querySelectorAll("[data-svc]").forEach(b=>b.classList.toggle("on",state.svc.has(b.dataset.svc)));
+  document.querySelectorAll("[data-barber]").forEach(b=>b.classList.toggle("on",b.dataset.barber===state.barber));
+  document.querySelectorAll("[data-day]").forEach(b=>b.classList.toggle("on",!!state.date&&dayList[b.dataset.day].getTime()===state.date.getTime()));
+  const parts=[selected().map(s=>s.nombre).join(" + ")||"Elige un servicio"];
+  if(state.date) parts.push(`${DAYS[state.date.getDay()]} ${state.date.getDate()}`);
+  if(state.time) parts.push(state.time);
+  $("#sLine").textContent=parts.join(" · ");
+  $("#sTotal").textContent=totalTxt();
+  const ok=state.svc.size&&state.date&&state.time&&$("#bName").value.trim();
+  $("#sendBtn").disabled=!ok;
+}
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button"); if(!t||t.disabled) return; const d=t.dataset;
+  if(d.svc){state.svc.has(d.svc)?state.svc.delete(d.svc):state.svc.add(d.svc);update();}
+  else if(d.barber){state.barber=d.barber;update();}
+  else if(d.day){state.date=dayList[d.day];state.time=null;update();}
+  else if(d.time){state.time=d.time;update();$("#bName").value.trim()||setTimeout(()=>$("#bName").scrollIntoView({behavior:"smooth",block:"center"}),50);}
+});
+["#bName","#bNote"].forEach(s=>$(s).addEventListener("input",update));
+
+$("#sendBtn").addEventListener("click",()=>{
+  const note=$("#bNote").value.trim();
+  const msg=`Hola ${CONFIG.nombre} ⭐⭐, quiero reservar una cita:
+
+✂️ Servicio: ${selected().map(s=>s.nombre).join(" + ")}${state.barber?`\n💈 Barbero: ${state.barber}`:""}
+📅 Día: ${fmtDate(state.date)}
+🕒 Hora: ${state.time} (${durTxt()})
+💶 Total: ${totalTxt()}
+👤 Nombre: ${$("#bName").value.trim()}${note?`\n📝 Nota: ${note}`:""}
+
+¿Me confirmáis? ¡Gracias!`;
+  try{localStorage.setItem("groomed-name",$("#bName").value.trim())}catch(e){}
+  window.open(waUrl(msg),"_blank");
+  toast("Abriendo WhatsApp…");
+});
+try{const n=localStorage.getItem("groomed-name"); if(n) $("#bName").value=n;}catch(e){}
+
+let tt;function toast(m){const el=$("#toast");el.textContent=m;el.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("show"),1800)}
+update();
+
+/* ---- Instalar como app ---- */
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js");
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+let dismissed=false; try{dismissed=localStorage.getItem("groomed-install-x")==="1"}catch(e){}
+let deferred=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;if(!dismissed&&!standalone)$("#install").style.display="flex";});
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone&&!dismissed&&location.protocol.startsWith("http")){
+  $("#installTxt").innerHTML="Instálala: pulsa <b>Compartir</b> y luego <b>Añadir a pantalla de inicio</b>.";
+  $("#installBtn").style.display="none"; setTimeout(()=>$("#install").style.display="flex",2500);
+}
+$("#installBtn").onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$("#install").style.display="none";};
+$("#installX").onclick=()=>{$("#install").style.display="none";try{localStorage.setItem("groomed-install-x","1")}catch(e){}};
+</script>
+</body>
+</html>
