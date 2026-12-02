@@ -1,5 +1,5 @@
 // Guarda la app en el móvil para que abra al instante y funcione sin conexión.
-const CACHE = "groomed-v1";
+const CACHE = "groomed-v2";
 const ASSETS = ["./", "index.html", "manifest.webmanifest", "img/hero.jpg",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png"];
 
