@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Groomed · Panel</title>
+<style>html.locked body{visibility:hidden}</style>
+<script>
+(function(){
+  document.documentElement.classList.add("locked");
+  var ok=false;
+  try{var s=JSON.parse(sessionStorage.getItem("groomed-biz-session")||"null");ok=!!(s&&s.exp>Date.now());}catch(e){}
+  if(!ok){location.replace("../");return;}
+  document.documentElement.classList.remove("locked");
+})();
+</script>
 <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,8 +38,6 @@ button,input,select{font-family:inherit;font-size:inherit;color:inherit}
 @media(max-width:600px){.shell{padding:12px;border-radius:20px}}
 .card{background:var(--card);border-radius:var(--r);padding:18px;border:1px solid var(--line)}
 .num{font-variant-numeric:tabular-nums}
-
-/* TOP BAR */
 .topbar{display:flex;align-items:center;gap:16px;padding:4px 4px 16px}
 .logo{display:inline-flex;align-items:center;font-family:Anton,Impact,sans-serif;font-size:1.45rem;line-height:1;color:var(--text);white-space:nowrap}
 .logo svg{height:1.15em;width:1.15em;margin:0 -.12em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;transform:translateY(-.06em) rotate(-8deg)}
@@ -48,8 +56,6 @@ button,input,select{font-family:inherit;font-size:inherit;color:inherit}
 .user small{color:var(--muted);font-size:.7rem}
 @media(max-width:900px){.tabs{display:none}.topbar{justify-content:space-between}}
 @media(max-width:600px){.user div{display:none}.user{padding:4px}}
-
-/* TOOLBAR */
 .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px}
 .datebox{display:flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
 .datebox button{width:30px;height:30px;border-radius:50%;border:none;background:transparent;cursor:pointer;font-size:1.05rem;color:var(--muted)}
@@ -65,14 +71,10 @@ button,input,select{font-family:inherit;font-size:inherit;color:inherit}
 .primary svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4}
 .today-btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:.82rem;font-weight:600;cursor:pointer}
 @media(max-width:600px){.primary{margin-left:0}}
-
-/* GRID */
 .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"stats hero board" "chart chart board" "agenda agenda agenda";gap:16px}
 .stats{grid-area:stats}.hero{grid-area:hero}.board{grid-area:board}.chart{grid-area:chart}.agenda{grid-area:agenda}
 @media(max-width:1100px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"stats hero" "chart chart" "board board" "agenda agenda"}}
 @media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "stats" "chart" "board" "agenda"}}
-
-/* STATS */
 .stats{display:flex;flex-direction:column;gap:14px}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 4px 6px}
 .kpi small{display:block;color:var(--muted);font-size:.78rem;margin-bottom:4px}
@@ -90,8 +92,6 @@ button,input,select{font-family:inherit;font-size:inherit;color:inherit}
 .prog i{display:block;height:100%;border-radius:999px;transition:width .5s}
 .k .prog i{background:var(--kevin)} .c .prog i{background:var(--carlos)}
 .bmeta{display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted)}
-
-/* HERO */
 .hero{position:relative;border-radius:var(--r);overflow:hidden;min-height:330px;background:#000;border:1px solid var(--line)}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.75))}
@@ -102,8 +102,6 @@ button,input,select{font-family:inherit;font-size:inherit;color:inherit}
 .pill .od{width:8px;height:8px;border-radius:50%;background:#ef5350}
 .pill .od.on{background:#25d366}
 .hero .stars{position:absolute;top:14px;right:14px;z-index:1;color:var(--gold);background:rgba(0,0,0,.45);border-radius:999px;padding:4px 10px;font-size:.9rem;letter-spacing:.1em}
-
-/* BOARD */
 .board{display:flex;flex-direction:column;max-height:760px}
 .chead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .chead h2{font-size:1rem;font-weight:700}
@@ -128,8 +126,6 @@ button,input,select{font-family:inherit;font-size:inherit;color:inherit}
 .empty{color:var(--muted);font-size:.86rem;text-align:center;padding:30px 10px}
 .mini{width:18px;height:18px;border-radius:6px;display:inline-grid;place-items:center;color:#fff;font-size:.62rem;font-weight:800;flex:none}
 .mini.k{background:var(--kevin)} .mini.c{background:var(--carlos);color:#000}
-
-/* CHART */
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
 .legend span{display:flex;align-items:center;gap:6px}
 .legend i{width:10px;height:10px;border-radius:3px}
@@ -154,8 +150,6 @@ table{width:100%;border-collapse:collapse;font-size:.84rem;margin-top:8px}
 th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left}
 th{color:var(--muted);font-weight:600;font-size:.76rem}
-
-/* AGENDA */
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:720px){.cols{grid-template-columns:1fr}}
 .col{border-radius:18px;padding:14px;border:1px solid var(--line)}
@@ -172,9 +166,6 @@ th{color:var(--muted);font-weight:600;font-size:.76rem}
 .slot .blk.done{opacity:.7}
 .slot .free{flex:1;border:1px dashed var(--line);border-radius:12px;padding:8px 12px;font-size:.76rem;color:var(--faint)}
 .brk{font-size:.72rem;color:var(--faint);text-align:center;padding:4px 0 8px;letter-spacing:.08em;text-transform:uppercase}
-
-
-/* MODAL */
 dialog{margin:auto;border:none;border-radius:24px;padding:0;background:var(--card);color:var(--text);width:min(440px,calc(100% - 32px));box-shadow:0 30px 80px rgba(0,0,0,.25);border:1px solid var(--line)}
 dialog::backdrop{background:rgba(20,20,22,.45);backdrop-filter:blur(3px)}
 dialog form{padding:22px;display:flex;flex-direction:column;gap:12px}
@@ -190,8 +181,6 @@ dialog input,dialog select{background:var(--bg2);border:1px solid var(--line);bo
 .ghost{border:1px solid var(--line);background:transparent;border-radius:999px;padding:10px 16px;font-weight:600;cursor:pointer}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--muted);font-size:.76rem;padding:14px 6px 0}
 .foot button{border:none;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:.76rem}
-
-/* ===== RESPONSIVE ===== */
 @media(max-width:1100px){.board{max-height:560px}}
 @media(max-width:720px){
   .hero{min-height:230px}
@@ -256,7 +245,7 @@ dialog input,dialog select{background:var(--bg2);border:1px solid var(--line);bo
     </nav>
     <div class="right">
       <div class="user"><span class="av">G</span><div><b>Groomed</b><small>Alaquàs, Valencia</small></div></div>
-      <a class="iconbtn" href="../" title="Salir y volver a la app" aria-label="Salir y volver a la app"><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l-5-5 5-5M5 12h12"/></svg></a>
+      <a class="iconbtn" href="../" id="logoutBtn" title="Cerrar sesión" aria-label="Cerrar sesión"><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l-5-5 5-5M5 12h12"/></svg></a>
     </div>
   </header>
 
@@ -272,8 +261,7 @@ dialog input,dialog select{background:var(--bg2);border:1px solid var(--line);bo
   </div>
 
   <div class="grid">
-    <!-- KPIs + tarjetas por peluquero -->
-    <section class="stats">
+        <section class="stats">
       <div class="kpis">
         <div class="kpi"><small>Ganado hoy</small><b class="num" id="kEarned">0€</b><em id="kExpected"></em></div>
         <div class="kpi"><small>Citas del día</small><b class="num" id="kCount">0</b><em id="kDone"></em></div>
@@ -281,8 +269,7 @@ dialog input,dialog select{background:var(--bg2);border:1px solid var(--line);bo
       <div class="barbers" id="barberCards"></div>
     </section>
 
-    <!-- Foto de la portada -->
-    <section class="hero">
+        <section class="hero">
       <img src="../img/hero.jpg" alt="Interior de la barbería Groomed">
       <div class="stars">★★</div>
       <div class="cap">
@@ -291,14 +278,12 @@ dialog input,dialog select{background:var(--bg2);border:1px solid var(--line);bo
       </div>
     </section>
 
-    <!-- Lista de citas -->
-    <section class="card board" id="citas">
+        <section class="card board" id="citas">
       <div class="chead"><div><h2>Citas reservadas</h2><small id="boardSub"></small></div><span class="count num" id="boardCount">0</span></div>
       <div class="list" id="list"></div>
     </section>
 
-    <!-- Gráfico de barras -->
-    <section class="card chart" id="ingresos">
+        <section class="card chart" id="ingresos">
       <div class="chead">
         <div><h2>Ingresos por día y peluquero</h2><small>Últimos 7 días<span class="hint"> hasta el día seleccionado · pasa el dedo o el ratón por un día</span></small></div>
         <button class="linkbtn" id="tableBtn">Ver tabla</button>
@@ -308,16 +293,15 @@ dialog input,dialog select{background:var(--bg2);border:1px solid var(--line);bo
       <div id="tableBox" hidden></div>
     </section>
 
-    <!-- Agenda por peluquero -->
-    <section class="card agenda" id="agenda">
+        <section class="card agenda" id="agenda">
       <div class="chead"><div><h2>Agenda por peluquero</h2><small id="agendaSub"></small></div></div>
       <div class="cols" id="cols"></div>
     </section>
   </div>
 
   <div class="foot">
-    <span>Los datos se guardan en este dispositivo. Las citas de ejemplo son inventadas para la demo.</span>
-    <span><button id="resetBtn">Volver a cargar datos de ejemplo</button> · <button id="clearBtn">Vaciar todas las citas</button></span>
+    <span></span>
+    <span><button id="clearBtn">Vaciar todas las citas</button></span>
   </div>
 </div></div>
 
@@ -340,9 +324,6 @@ dialog input,dialog select{background:var(--bg2);border:1px solid var(--line);bo
 </dialog>
 
 <script>
-/* ============================================================
-   CONFIGURACIÓN (la misma que la app de reservas)
-   ============================================================ */
 const CONFIG = {
   barberos: ["Kevin","Carlos"],
   horario: {
@@ -356,11 +337,9 @@ const CONFIG = {
     { id:"sinfade",  nombre:"Corte sin degradado", precio:12, min:30 },
     { id:"barba",    nombre:"Arreglo de Barba",    precio:7,  min:20 },
     { id:"jubilado", nombre:"Corte de jubilado",   precio:7,  min:30 },
-    { id:"tinte",    nombre:"Tinte / Mechas",      precio:35, min:60 }   // precio orientativo
+    { id:"tinte",    nombre:"Tinte / Mechas",      precio:35, min:60 }
   ]
 };
-/* ============================================================ */
-
 const $=s=>document.querySelector(s);
 const KEY="groomed-panel-citas-v1";
 const B={Kevin:{cls:"k",ini:"K",color:"--kevin"},Carlos:{cls:"c",ini:"C",color:"--carlos"}};
@@ -373,10 +352,7 @@ const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const eur=n=>(Math.round(n*100)/100).toLocaleString("es-ES",{maximumFractionDigits:2})+"€";
 const cssv=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-
-/* ---------- Datos ---------- */
 function demoData(){
-  // Generador con semilla: siempre las mismas citas de ejemplo
   let seed=7; const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
   const names=["Javi","Marcos","Álvaro","Pablo","Sergio","Raúl","Iván","Dani","Hugo","Adrián","Mario","Luis","Toni","Andrés","Óscar","Rubén","Nacho","Pepe","Vicente","Jorge","Samuel","Iker","Pau","Unai"];
   const weights=["corte","corte","corte","combo","combo","combo","sinfade","barba","barba","jubilado","tinte"];
@@ -405,17 +381,12 @@ let appts;
 function load(){ try{const s=localStorage.getItem(KEY); if(s) return JSON.parse(s);}catch(e){} return demoData(); }
 function save(){ try{localStorage.setItem(KEY,JSON.stringify(appts));}catch(e){} }
 appts=load();
-
-/* ---------- Estado ---------- */
 const now=()=>new Date();
 let day=new Date(); day.setHours(0,0,0,0);
 let filter="all";
 try{const f=localStorage.getItem("groomed-panel-filter"); if(f) filter=f;}catch(e){}
-
 const forDay=(d,barber)=>appts.filter(a=>a.date===iso(d)&&(!barber||a.barber===barber)).sort((a,b)=>a.time.localeCompare(b.time));
 const endMin=a=>toMin(a.time)+svcById(a.svc).min;
-// Una cita cuenta como "ganada" si está marcada como hecha, o si ya terminó (día pasado, o hoy y ya pasó su hora)
-// a.done: true = hecha, false = pendiente (marcado a mano), sin valor = automático por la hora
 function isEarned(a){
   if(typeof a.done==="boolean") return a.done;
   const t=now(), today=iso(t);
@@ -424,8 +395,6 @@ function isEarned(a){
   return endMin(a)<=t.getHours()*60+t.getMinutes();
 }
 const sum=list=>list.reduce((s,a)=>s+(+a.price||0),0);
-
-/* ---------- Render ---------- */
 function render(){
   const isToday=iso(day)===iso(now());
   $("#dayLabel").textContent=innerWidth<480
@@ -433,16 +402,12 @@ function render(){
     : (isToday?"Hoy, ":"")+`${DAYS_L[day.getDay()]} ${day.getDate()} de ${MONTHS[day.getMonth()]}`;
   document.querySelectorAll("#filter button").forEach(b=>b.classList.toggle("on",b.dataset.f===filter));
   const shown=filter==="all"?CONFIG.barberos:[filter];
-
-  // KPIs
   const dayList=forDay(day).filter(a=>shown.includes(a.barber));
   const earned=dayList.filter(isEarned);
   $("#kEarned").textContent=eur(sum(earned));
   $("#kExpected").textContent=`de ${eur(sum(dayList))} previstos`;
   $("#kCount").textContent=dayList.length;
   $("#kDone").textContent=`${earned.length} hechas · ${dayList.length-earned.length} pendientes`;
-
-  // Tarjetas por peluquero (ganado durante el día)
   $("#barberCards").innerHTML=CONFIG.barberos.map(name=>{
     const l=forDay(day,name), e=l.filter(isEarned), tot=sum(l), got=sum(e), pct=tot?Math.round(got/tot*100):0, c=B[name];
     const next=isToday?l.find(a=>!isEarned(a)):null;
@@ -452,13 +417,9 @@ function render(){
       <div class="prog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de ${name}"><i style="width:${pct}%"></i></div>
       <div class="bmeta num"><span>${e.length}/${l.length} citas</span><span>${next?`Siguiente ${next.time}`:pct+"%"}</span></div></div>`;
   }).join("");
-
-  // Abierto / cerrado
   const t=now(), h=CONFIG.horario[t.getDay()], m=t.getHours()*60+t.getMinutes(), open=h&&h.find(([a,b])=>m>=toMin(a)&&m<toMin(b));
   $("#openPill .od").classList.toggle("on",!!open);
   $("#openPill span:last-child").textContent=open?`Abierto · hasta ${open[1]}`:"Cerrado ahora";
-
-  // Lista de citas
   $("#boardSub").textContent=`${DAYS_L[day.getDay()]} ${day.getDate()} · ${filter==="all"?"todos los peluqueros":filter}`;
   $("#boardCount").textContent=dayList.length;
   $("#list").innerHTML=dayList.length?dayList.map(a=>{
@@ -470,13 +431,10 @@ function render(){
       <button class="chk" data-done="${a.id}" title="${done?"Marcar como pendiente":"Marcar como hecha"}" aria-label="${done?"Hecha":"Pendiente"}">${done?"✓":""}</button>
       <button class="del" data-del="${a.id}" title="Borrar cita" aria-label="Borrar cita">✕</button></div>`;
   }).join(""):`<div class="empty">${CONFIG.horario[day.getDay()]?"No hay citas este día.":"Cerrado este día."}</div>`;
-
   renderChart(shown);
   renderAgenda(shown);
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-
-/* ---------- Gráfico de barras agrupadas ---------- */
 let chartDays=[];
 function renderChart(shown){
   const svg=$("#bars"), W=svg.clientWidth||640, H=260, P={l:44,r:8,t:22,b:30};
@@ -501,12 +459,10 @@ function renderChart(shown){
   });
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.innerHTML=g;
   $("#legend").innerHTML=shown.map(n=>`<span><i style="background:var(${B[n].color})"></i>${n}</span>`).join("")+`<span style="margin-left:auto">Dinero ganado (citas hechas)</span>`;
-  // Tabla accesible
   $("#tableBox").innerHTML=`<table><thead><tr><th>Día</th>${shown.map(n=>`<th>${n}</th>`).join("")}${shown.length>1?"<th>Total</th>":""}</tr></thead><tbody>${
     data.map(x=>`<tr><td>${DAYS_L[x.d.getDay()]} ${x.d.getDate()}</td>${x.vals.map(v=>`<td class="num">${eur(v.v)}</td>`).join("")}${shown.length>1?`<td class="num"><b>${eur(x.vals.reduce((s,v)=>s+v.v,0))}</b></td>`:""}</tr>`).join("")}</tbody></table>`;
   svg._data=data;
 }
-// Tooltip
 const tip=$("#tip");
 $("#bars").addEventListener("pointermove",e=>{
   const h=e.target.closest(".hit"); if(!h){tip.classList.remove("show");return;}
@@ -519,8 +475,6 @@ $("#bars").addEventListener("pointermove",e=>{
 $("#bars").addEventListener("pointerleave",()=>tip.classList.remove("show"));
 $("#bars").addEventListener("click",e=>{const h=e.target.closest(".hit"); if(h&&+h.dataset.i!==6){day=chartDays[h.dataset.i];render();}});
 $("#tableBtn").onclick=()=>{const b=$("#tableBox"),c=$("#chartWrap");b.hidden=!b.hidden;c.hidden=!b.hidden;$("#tableBtn").textContent=b.hidden?"Ver tabla":"Ver gráfico";};
-
-/* ---------- Agenda por peluquero ---------- */
 function renderAgenda(shown){
   const h=CONFIG.horario[day.getDay()];
   $("#agendaSub").textContent=h?h.map(r=>r.join("–")).join(" y "):"Cerrado";
@@ -542,8 +496,6 @@ function renderAgenda(shown){
     return `<div class="col ${c.cls}"><h3><span class="badge ${c.cls}">${c.ini}</span>${name}<small class="num">${l.length} citas · ${eur(sum(l))}</small></h3>${body}</div>`;
   }).join("");
 }
-
-/* ---------- Acciones ---------- */
 document.addEventListener("click",e=>{
   const t=e.target.closest("button"); if(!t) return;
   if(t.dataset.done){const a=appts.find(x=>x.id===t.dataset.done); a.done=!isEarned(a); save(); render();}
@@ -553,10 +505,8 @@ document.addEventListener("click",e=>{
 $("#prevDay").onclick=()=>{day=addDays(day,-1);render()};
 $("#nextDay").onclick=()=>{day=addDays(day,1);render()};
 $("#todayBtn").onclick=()=>{day=new Date();day.setHours(0,0,0,0);render()};
-$("#resetBtn").onclick=()=>{if(confirm("¿Sustituir todas las citas por los datos de ejemplo?")){appts=demoData();save();render();}};
+$("#logoutBtn").onclick=()=>{try{sessionStorage.removeItem("groomed-biz-session")}catch(e){}};
 $("#clearBtn").onclick=()=>{if(confirm("¿Borrar todas las citas? No se puede deshacer.")){appts=[];save();render();}};
-
-// Nueva cita
 $("#svcSel").innerHTML=CONFIG.servicios.map(s=>`<option value="${s.id}">${s.nombre} · ${s.precio}€</option>`).join("");
 const form=$("#form");
 $("#newBtn").onclick=()=>{
@@ -572,7 +522,6 @@ form.addEventListener("submit",e=>{
     date:form.date.value,time:form.time.value,client:form.client.value.trim()});
   save(); day=parse(form.date.value); render();
 });
-
 let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(render,120);});
 render();
 setInterval(render,60000); // refresca "ganado hasta ahora" cada minuto
