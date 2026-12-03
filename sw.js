@@ -1,5 +1,5 @@
-const CACHE = "groomed-v5";
-const ASSETS = ["./", "index.html", "manifest.webmanifest", "img/hero.jpg",
+const CACHE = "groomed-v6";
+const ASSETS = ["./", "index.html", "manifest.webmanifest", "img/hero.jpg", "js/ogl.min.js", "js/logo-shine.js",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png"];
 
 self.addEventListener("install", e => {

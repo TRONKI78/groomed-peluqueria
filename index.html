@@ -45,6 +45,8 @@ button{font-family:inherit}
 #heroLogo .sh{position:absolute;inset:0;visibility:hidden;will-change:transform,opacity}
 #heroLogo.live .sh{visibility:visible}
 #heroLogo.live .whole{visibility:hidden}
+#home .shine{position:absolute;pointer-events:none;z-index:2;transition:opacity .5s}
+#home .shine.off{opacity:0;transition:opacity .15s}
 #heroLogo .sh.hl{filter:drop-shadow(0 0 6px rgba(251,182,15,.9));color:#fff6dc}
 .divider{display:flex;align-items:center;gap:16px;font-size:1.05rem;letter-spacing:.1em}
 .divider::before,.divider::after{content:"";width:64px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
@@ -289,6 +291,7 @@ input.bad{border-color:#ff6b6b}
 <div class="install" id="install"><img src="icons/icon-192.png" alt=""><p id="installTxt">Instala la app de Groomed y reserva en un toque.</p><button id="installBtn">Instalar</button><button class="x" id="installX" aria-label="Cerrar">✕</button></div>
 <div class="toast" id="toast"></div>
 
+<script type="module">import{initLogoShine}from"./js/logo-shine.js";initLogoShine(document.getElementById("heroLogo"));</script>
 <script>
 const CONFIG = {
   nombre: "Groomed",
