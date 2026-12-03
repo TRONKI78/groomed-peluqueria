@@ -178,6 +178,24 @@ input.bad{border-color:#ff6b6b}
   .days{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
   h2{font-size:2rem}
 }
+
+.done{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.78);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .25s}
+.done.show{opacity:1}
+.done[hidden]{display:none}
+.donebox{width:100%;max-width:420px;max-height:100%;overflow:auto;background:#111113;border:1px solid var(--line);border-radius:24px;padding:26px 20px 16px;text-align:center;display:flex;flex-direction:column;gap:12px;transform:translateY(16px);transition:transform .3s}
+.done.show .donebox{transform:none}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--wa);color:#04210d;font-size:2rem;font-weight:800;display:grid;place-items:center;margin:0 auto 4px}
+.donebox h2{margin:0}
+.donebox p{color:#c9c9cf;font-size:.92rem}
+.donebox p b{color:#fff}
+.dsum{background:#0b0b0d;border:1px solid var(--line);border-radius:14px;padding:6px 14px;text-align:left}
+.dsum div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.88rem}
+.dsum div:last-child{border-bottom:none}
+.dsum span{color:var(--muted)}
+.dsum b{text-align:right}
+.ghostb{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.ghostb svg{fill:none!important;stroke:currentColor}
+.linkb{background:none;border:none;color:var(--muted);font-size:.82rem;padding:6px;cursor:pointer;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -256,6 +274,17 @@ input.bad{border-color:#ff6b6b}
   </div></footer>
 </section>
 
+<div class="done" id="done" hidden role="dialog" aria-modal="true" aria-labelledby="doneTitle">
+  <div class="donebox">
+    <div class="tick">✓</div>
+    <h2 id="doneTitle">¡Solicitud enviada!</h2>
+    <p>Envía el mensaje que se ha abierto en WhatsApp. Te llegará la <b>confirmación al <span id="donePhone" style="white-space:nowrap"></span></b> en cuanto la revisemos.</p>
+    <div class="dsum" id="doneSum"></div>
+    <a class="btn ghostb" id="icsBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18M12 13v5M9.5 15.5h5"/></svg>Añadir a mi calendario</a>
+    <button class="btn" id="doneHome">Volver al inicio</button>
+    <button class="linkb" id="doneRetry">¿No se abrió WhatsApp? Inténtalo de nuevo</button>
+  </div>
+</div>
 <a class="fab" id="fab" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#wa"/></svg></a>
 <div class="install" id="install"><img src="icons/icon-192.png" alt=""><p id="installTxt">Instala la app de Groomed y reserva en un toque.</p><button id="installBtn">Instalar</button><button class="x" id="installX" aria-label="Cerrar">✕</button></div>
 <div class="toast" id="toast"></div>
@@ -264,8 +293,9 @@ input.bad{border-color:#ff6b6b}
 const CONFIG = {
   nombre: "Groomed",
   ciudad: "Alaquàs, Valencia",
-  whatsapp: "34655421146",
-  telefono: "655 42 11 46",
+  whatsapp: "34654066210",
+  telefono: "654 06 62 10",
+  direccion: "Avenida Ausiàs March, 20 Bajo, 46970 Alaquàs",
   pasoMinutos: 30,
   minutosConsulta: 60,
   diasAReservar: 14,
@@ -374,10 +404,12 @@ const Shatter=(()=>{
 function show(book){
   $("#home").classList.toggle("hidden-left",book); $("#book").classList.toggle("hidden-right",!book);
   $("#book").setAttribute("aria-hidden",!book); $("#fab").style.display=book?"none":"";
-  if(book && location.hash!=="#reservar") history.pushState(null,"","#reservar");
+  if(book && location.hash!=="#reservar"){ history.pushState(null,"","#reservar"); pushed=true; }
 }
+let pushed=false;
+function goHomeView(){ if(pushed){ pushed=false; history.back(); } else { history.replaceState(null,"",location.pathname); show(false); } }
 $("#goBook").onclick=()=>show(true);
-$("#goHome").onclick=()=>history.back();
+$("#goHome").onclick=goHomeView;
 addEventListener("popstate",()=>show(location.hash==="#reservar"));
 if(location.hash==="#reservar") show(true);
 $("#bSvc").innerHTML=CONFIG.servicios.map(s=>`
@@ -446,21 +478,70 @@ $("#sendBtn").addEventListener("click",()=>{
   if(!phone){ $("#phoneErr").hidden=false; $("#bPhone").classList.add("bad"); toast("Revisa tu móvil"); goTo($("#bPhone")); $("#bPhone").focus(); return; }
   if(!$("#bAccept").checked){ $(".accept").classList.add("need"); toast("Acepta la política de cancelación"); goTo($(".accept")); return; }
   const note=$("#bNote").value.trim();
-  const msg=`Hola ${CONFIG.nombre} ⭐⭐, quiero reservar una cita:
-✂️ Servicio: ${selected().map(s=>s.nombre).join(" + ")}${state.barber?`\n💈 Barbero: ${state.barber}`:""}
-📅 Día: ${fmtDate(state.date)}
-🕒 Hora: ${state.time} (${durTxt()})
-💶 Total: ${totalTxt()}
-👤 Nombre: ${name}
-📱 Móvil: ${fmtPhone(phone)}${note?`\n📝 Nota: ${note}`:""}
-✅ He leído y acepto la política de cancelación (avisar con 48 h).
-¿Me confirmáis? ¡Gracias!`;
+  const svcTxt=selected().map(s=>s.nombre).join(" + ");
+  const first=name.split(/\s+/)[0];
+  const confirmTxt=[
+    `Hola ${first} 👋`,
+    `Tu cita en ${CONFIG.nombre} ⭐⭐ está *confirmada* ✅`,
+    ``,
+    `✂️ ${svcTxt}`+(state.barber&&state.barber!=="Sin preferencia"?` con ${state.barber}`:""),
+    `📅 ${fmtDate(state.date)} a las ${state.time}`,
+    `💶 ${totalTxt()}`,
+    `📍 ${CONFIG.direccion}`,
+    ``,
+    `Si no puedes venir, avísanos con al menos 48 h de antelación respondiendo a este mensaje.`,
+    `¡Te esperamos!`
+  ].join("\n");
+  const confirmLink=`https://wa.me/34${phone}?text=${encodeURIComponent(confirmTxt)}`;
+  const msg=[
+    `Hola ${CONFIG.nombre} ⭐⭐, quiero reservar una cita:`,
+    ``,
+    `✂️ Servicio: ${svcTxt}`,
+    ...(state.barber?[`💈 Barbero: ${state.barber}`]:[]),
+    `📅 Día: ${fmtDate(state.date)}`,
+    `🕒 Hora: ${state.time} (${durTxt()})`,
+    `💶 Total: ${totalTxt()}`,
+    `👤 Nombre: ${name}`,
+    `📱 Móvil: ${fmtPhone(phone)}`,
+    ...(note?[`📝 Nota: ${note}`]:[]),
+    ``,
+    `✅ He leído y acepto la política de cancelación (avisar con 48 h).`,
+    ``,
+    `¿Me confirmáis? ¡Gracias!`,
+    ``,
+    `— — —`,
+    `Para el peluquero: toca este enlace para enviar la confirmación al cliente 👇`,
+    confirmLink
+  ].join("\n");
   try{localStorage.setItem("groomed-name",name);localStorage.setItem("groomed-phone",phone)}catch(e){}
   window.open(waUrl(msg),"_blank");
-  toast("Abriendo WhatsApp…");
+  showDone({svcTxt,name,phone});
 });
+
+function icsDate(d,t){const[h,m]=t.split(":").map(Number);const x=new Date(d);x.setHours(h,m,0,0);return x;}
+function icsStamp(x){const p=n=>String(n).padStart(2,"0");return `${x.getFullYear()}${p(x.getMonth()+1)}${p(x.getDate())}T${p(x.getHours())}${p(x.getMinutes())}00`;}
+function showDone(info){
+  const start=icsDate(state.date,state.time), end=new Date(start.getTime()+duration()*60000);
+  $("#doneSum").innerHTML=`<div><span>Servicio</span><b>${esc(info.svcTxt)}</b></div>`+
+    (state.barber?`<div><span>Barbero</span><b>${esc(state.barber)}</b></div>`:"")+
+    `<div><span>Día</span><b>${fmtDate(state.date)}</b></div><div><span>Hora</span><b>${state.time}</b></div><div><span>Total</span><b>${totalTxt()}</b></div>`;
+  $("#donePhone").textContent=fmtPhone(info.phone);
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Groomed//Reservas//ES","BEGIN:VEVENT",
+    `UID:${Date.now()}@groomed`,`DTSTAMP:${icsStamp(new Date())}`,`DTSTART:${icsStamp(start)}`,`DTEND:${icsStamp(end)}`,
+    `SUMMARY:${CONFIG.nombre} · ${info.svcTxt}`,`LOCATION:${CONFIG.direccion.replace(/,/g,"\\,")}`,
+    `DESCRIPTION:Pendiente de confirmación por WhatsApp. Cancelaciones con 48 h de antelación.`,
+    "BEGIN:VALARM","TRIGGER:-PT2H","ACTION:DISPLAY","DESCRIPTION:Cita en Groomed","END:VALARM",
+    "END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a=$("#icsBtn"); try{URL.revokeObjectURL(a.href)}catch(e){}
+  a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"})); a.download="cita-groomed.ics";
+  $("#done").hidden=false; requestAnimationFrame(()=>$("#done").classList.add("show"));
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("#doneHome").onclick=()=>{ $("#done").classList.remove("show"); setTimeout(()=>$("#done").hidden=true,250);
+  state.svc.clear(); state.date=null; state.time=null; $("#bAccept").checked=false; $("#bNote").value=""; update(); goHomeView(); };
+$("#doneRetry").onclick=()=>$("#sendBtn").click();
 try{const n=localStorage.getItem("groomed-name"), ph=localStorage.getItem("groomed-phone"); if(n) $("#bName").value=n; if(ph) $("#bPhone").value=fmtPhone(ph);}catch(e){}
-const BIZ={usuario:"groomed",hash:"756370bfb810c753becaf586d7c19eabd903105dc3679d3356ab12ed445a50de",intentos:5,bloqueoSeg:60,horasSesion:8};
+const BIZ={usuario:"kevin",hash:"4b678d6037933053fa6305b55c5fbaed5ddf46c278e2e1a97930d18e66385431",intentos:5,bloqueoSeg:60,horasSesion:8};
 const LOCK_KEY="groomed-biz-lock";
 async function sha256(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
 function lockState(){try{return JSON.parse(localStorage.getItem(LOCK_KEY))||{n:0,until:0}}catch(e){return {n:0,until:0}}}

@@ -1,4 +1,4 @@
-const CACHE = "groomed-v4";
+const CACHE = "groomed-v5";
 const ASSETS = ["./", "index.html", "manifest.webmanifest", "img/hero.jpg",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png"];
 
